@@ -1,0 +1,116 @@
+{
+  "materi": [
+    {
+      "judul": "🎮 Materi 1: Dasar Canvas & Menggambar Objek",
+      "isi": [
+        "<p>Pada tahap pertama, kamu akan mengenal elemen <code>&lt;canvas&gt;</code> di HTML. Elemen ini digunakan untuk menggambar grafik, animasi, dan objek game secara dinamis menggunakan JavaScript.</p>",
+        "<p>Langkah-langkah membuat canvas:</p>",
+        "<ol><li>Buat elemen <code>&lt;canvas id='game' width='400' height='300'&gt;&lt;/canvas&gt;</code></li><li>Dapatkan konteks 2D menggunakan <code>getContext('2d')</code></li><li>Gunakan metode seperti <code>fillRect()</code> dan <code>arc()</code> untuk menggambar.</li></ol>",
+        "<p>Contoh menggambar bola dan kotak:</p>",
+        "<pre><code>const c = document.getElementById('game');\nconst ctx = c.getContext('2d');\n\nctx.fillStyle = 'skyblue';\nctx.fillRect(50, 200, 100, 50);\n\nctx.beginPath();\nctx.arc(200, 150, 25, 0, Math.PI * 2);\nctx.fillStyle = 'orange';\nctx.fill();</code></pre>",
+        "<p>Setiap frame game nantinya digambar ulang menggunakan <code>clearRect()</code> agar terlihat bergerak.</p>"
+      ],
+      "referensi": [
+        { "nama": "MDN - Canvas API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" },
+        { "nama": "MDN - CanvasRenderingContext2D", "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D" }
+      ]
+    },
+    {
+      "judul": "🎮 Materi 2: Animasi & Pergerakan Objek",
+      "isi": [
+        "<p>Game pada dasarnya adalah <b>animasi interaktif</b> yang terus diperbarui setiap frame. Kita gunakan <code>requestAnimationFrame()</code> agar animasi halus (60 frame per detik).</p>",
+        "<p>Konsep utama animasi:</p>",
+        "<ul><li>Setiap frame: bersihkan layar dengan <code>clearRect()</code>.</li><li>Perbarui posisi objek (misal x += 2).</li><li>Gambar ulang objek di posisi baru.</li></ul>",
+        "<pre><code>let x = 0;\n\nfunction draw() {\n  ctx.clearRect(0, 0, 400, 300);\n  ctx.fillStyle = 'gold';\n  ctx.beginPath();\n  ctx.arc(x, 150, 20, 0, Math.PI * 2);\n  ctx.fill();\n  x += 2;\n  requestAnimationFrame(draw);\n}\n\ndraw();</code></pre>",
+        "<p>Prinsip ini akan kamu gunakan di semua level game kita nanti!</p>"
+      ],
+      "referensi": [
+        { "nama": "MDN - requestAnimationFrame()", "url": "https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame" }
+      ]
+    },
+    {
+      "judul": "🎮 Materi 3: Input Keyboard & Kontrol Karakter",
+      "isi": [
+        "<p>Game tidak hanya animasi otomatis, tapi juga harus <b>interaktif</b>. Kita bisa menangkap input pengguna memakai event <code>keydown</code> dan <code>keyup</code>.</p>",
+        "<p>Contoh dasar:</p>",
+        "<pre><code>let keys = {};\n\nwindow.addEventListener('keydown', e => keys[e.key] = true);\nwindow.addEventListener('keyup', e => keys[e.key] = false);\n\nfunction update() {\n  if (keys['ArrowLeft']) x -= 4;\n  if (keys['ArrowRight']) x += 4;\n}</code></pre>",
+        "<p>Dengan logika ini, kamu bisa membuat karakter yang bisa digerakkan kiri–kanan, seperti pemain di bawah layar.</p>"
+      ],
+      "referensi": [
+        { "nama": "MDN - KeyboardEvent", "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent" }
+      ]
+    },
+    {
+      "judul": "🎮 Materi 4: Objek Jatuh & Deteksi Tabrakan",
+      "isi": [
+        "<p>Selanjutnya, kita akan menambahkan <b>objek jatuh</b> seperti bintang. Gunakan array untuk menyimpan banyak objek sekaligus.</p>",
+        "<p>Contoh:</p>",
+        "<pre><code>let stars = [];\n\nfunction spawn() {\n  stars.push({ x: Math.random() * 380, y: -20, vy: 2 });\n}</code></pre>",
+        "<p>Setiap frame, bintang bergerak ke bawah dengan <code>y += vy</code>. Jika menyentuh bawah layar, hapus dari array.</p>",
+        "<p>Untuk mendeteksi tabrakan dengan pemain, gunakan logika posisi:</p>",
+        "<pre><code>if (star.y + r > player.y &&\n    star.x > player.x &&\n    star.x < player.x + player.width) {\n  // tertangkap!\n}</code></pre>"
+      ],
+      "referensi": [
+        { "nama": "MDN - Collision detection", "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection" }
+      ]
+    },
+    {
+      "judul": "🎮 Materi 5: Skor, Nyawa, dan Game Over",
+      "isi": [
+        "<p>Saat kamu sudah bisa menangkap objek, waktunya menambahkan <b>score system</b> dan <b>lives</b>.</p>",
+        "<ul><li>Tambah skor tiap kali berhasil menangkap bintang.</li><li>Kurangi nyawa jika bintang jatuh ke tanah.</li><li>Jika nyawa = 0, tampilkan Game Over dan reset permainan.</li></ul>",
+        "<p>Gunakan <code>fillText()</code> untuk menampilkan skor di atas layar:</p>",
+        "<pre><code>ctx.fillStyle = 'white';\nctx.fillText('Score: ' + score, 10, 20);\nctx.fillText('Lives: ' + lives, 320, 20);</code></pre>"
+      ],
+      "referensi": [
+        { "nama": "MDN - fillText()", "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillText" }
+      ]
+    },
+    {
+      "judul": "🎮 Materi 6: Suara & Polishing",
+      "isi": [
+        "<p>Langkah terakhir: tambahkan efek suara dan musik latar agar game terasa hidup.</p>",
+        "<p>Gunakan <code>Audio()</code> di JavaScript untuk memutar file suara.</p>",
+        "<pre><code>const bgMusic = new Audio('media/bg-music.mp3');\nbgMusic.loop = true;\n\nconst sfxCatch = new Audio('media/catch.wav');\nconst sfxMiss = new Audio('media/fail.wav');</code></pre>",
+        "<p>Pastikan suara diputar setelah interaksi pengguna, misal setelah menekan tombol start.</p>",
+        "<p>Selamat! Setelah ini kamu sudah bisa membuat game mini-mu sendiri.</p>"
+      ],
+      "referensi": [
+        { "nama": "MDN - Audio API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement" }
+      ]
+    }
+  ],
+
+  "challenges": [
+    {
+      "title": "Challenge 1: Bola Bergerak",
+      "desc": "Buat bola yang bergerak dari kiri ke kanan menggunakan Canvas dan requestAnimationFrame.",
+      "solution": "<canvas id='game' width='400' height='300'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet x = 0;\n\nfunction draw() {\n  ctx.clearRect(0, 0, 400, 300);\n  ctx.beginPath();\n  ctx.arc(x, 150, 20, 0, Math.PI * 2);\n  ctx.fillStyle = 'gold';\n  ctx.fill();\n  x += 2;\n  if (x > 420) x = -20;\n  requestAnimationFrame(draw);\n}\n\ndraw();\n</script>"
+    },
+    {
+      "title": "Challenge 2: Kotak Bisa Bergerak",
+      "desc": "Buat persegi yang bisa digerakkan ke kiri dan kanan dengan tombol panah.",
+      "solution": "<canvas id='game' width='400' height='300'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet x = 150;\nlet keys = {};\n\nwindow.addEventListener('keydown', e => keys[e.key] = true);\nwindow.addEventListener('keyup', e => keys[e.key] = false);\n\nfunction loop() {\n  ctx.clearRect(0, 0, 400, 300);\n  if (keys['ArrowLeft']) x -= 4;\n  if (keys['ArrowRight']) x += 4;\n  ctx.fillStyle = 'cyan';\n  ctx.fillRect(x, 240, 40, 40);\n  requestAnimationFrame(loop);\n}\n\nloop();\n</script>"
+    },
+    {
+      "title": "Challenge 3: Bintang Jatuh",
+      "desc": "Buat bintang yang jatuh dari atas secara acak posisinya setiap beberapa frame.",
+      "solution": "<canvas id='game' width='400' height='300'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet stars = [];\n\nfunction spawn() {\n  stars.push({ x: Math.random() * 380, y: -10, vy: 2 + Math.random() * 2 });\n}\n\nfunction update() {\n  for (let s of stars) s.y += s.vy;\n  if (Math.random() < 0.03) spawn();\n  stars = stars.filter(s => s.y < 320);\n}\n\nfunction draw() {\n  ctx.clearRect(0, 0, 400, 300);\n  ctx.fillStyle = 'gold';\n  for (let s of stars) {\n    ctx.beginPath();\n    ctx.arc(s.x, s.y, 10, 0, Math.PI * 2);\n    ctx.fill();\n  }\n}\n\nfunction loop() {\n  update();\n  draw();\n  requestAnimationFrame(loop);\n}\n\nloop();\n</script>"
+    },
+    {
+      "title": "Challenge 4: Tangkap Bintangnya!",
+      "desc": "Tambahkan pemain di bawah layar. Jika bintang menyentuh pemain, tambahkan skor.",
+      "solution": "<canvas id='game' width='480' height='320'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet player = { x: 200, w: 60, h: 12 };\nlet keys = {}, stars = [], score = 0;\n\nwindow.addEventListener('keydown', e => keys[e.key] = true);\nwindow.addEventListener('keyup', e => keys[e.key] = false);\n\nfunction spawn() {\n  stars.push({ x: Math.random() * 460, y: -20, vy: 2 + Math.random() * 2, r: 10 });\n}\n\nfunction update() {\n  if (keys['ArrowLeft']) player.x -= 4;\n  if (keys['ArrowRight']) player.x += 4;\n  player.x = Math.max(0, Math.min(480 - player.w, player.x));\n\n  for (let i = stars.length - 1; i >= 0; i--) {\n    let s = stars[i];\n    s.y += s.vy;\n    if (s.y + s.r > 300 && s.x > player.x && s.x < player.x + player.w) {\n      score += 10;\n      stars.splice(i, 1);\n    } else if (s.y > 340) stars.splice(i, 1);\n  }\n  if (Math.random() < 0.03) spawn();\n}\n\nfunction draw() {\n  ctx.clearRect(0, 0, 480, 320);\n  ctx.fillStyle = 'white';\n  ctx.fillText('Score: ' + score, 10, 20);\n  stars.forEach(s => {\n    ctx.beginPath();\n    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);\n    ctx.fillStyle = 'gold';\n    ctx.fill();\n  });\n  ctx.fillStyle = 'cyan';\n  ctx.fillRect(player.x, 300, player.w, player.h);\n}\n\nfunction loop() {\n  update();\n  draw();\n  requestAnimationFrame(loop);\n}\n\nloop();\n</script>"
+    },
+    {
+      "title": "Challenge 5: Tambahkan Nyawa & Game Over",
+      "desc": "Tambahkan sistem nyawa. Jika bintang jatuh ke bawah, kurangi nyawa. Game over jika nyawa habis.",
+      "solution": "<canvas id='game' width='480' height='320'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet player = { x: 200, w: 60, h: 12 }, keys = {}, stars = [], score = 0, lives = 3;\n\nwindow.addEventListener('keydown', e => keys[e.key] = true);\nwindow.addEventListener('keyup', e => keys[e.key] = false);\n\nfunction spawn() {\n  stars.push({ x: Math.random() * 460, y: -20, vy: 2 + Math.random() * 2, r: 10 });\n}\n\nfunction update() {\n  if (keys['ArrowLeft']) player.x -= 4;\n  if (keys['ArrowRight']) player.x += 4;\n  player.x = Math.max(0, Math.min(480 - player.w, player.x));\n\n  for (let i = stars.length - 1; i >= 0; i--) {\n    let s = stars[i];\n    s.y += s.vy;\n    if (s.y + s.r > 300 && s.x > player.x && s.x < player.x + player.w) {\n      score += 10;\n      stars.splice(i, 1);\n    } else if (s.y > 340) {\n      stars.splice(i, 1);\n      lives--;\n      if (lives <= 0) {\n        alert('Game Over! Score: ' + score);\n        lives = 3;\n        score = 0;\n      }\n    }\n  }\n  if (Math.random() < 0.03) spawn();\n}\n\nfunction draw() {\n  ctx.clearRect(0, 0, 480, 320);\n  ctx.fillStyle = 'white';\n  ctx.fillText('Score: ' + score, 10, 20);\n  ctx.fillText('Lives: ' + lives, 400, 20);\n  stars.forEach(s => {\n    ctx.beginPath();\n    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);\n    ctx.fillStyle = 'gold';\n    ctx.fill();\n  });\n  ctx.fillStyle = 'cyan';\n  ctx.fillRect(player.x, 300, player.w, player.h);\n}\n\nfunction loop() {\n  update();\n  draw();\n  requestAnimationFrame(loop);\n}\n\nloop();\n</script>"
+    },
+    {
+      "title": "Challenge 6: Tambahkan Musik & Efek Suara",
+      "desc": "Tambahkan background music dan efek suara saat menangkap atau gagal menangkap bintang.",
+      "solution": "<canvas id='game' width='480' height='320'></canvas>\n<script>\nconst c = document.getElementById('game');\nconst ctx = c.getContext('2d');\nlet player = { x: 200, w: 60, h: 12 }, keys = {}, stars = [], score = 0, lives = 3;\n\nconst bg = new Audio('media/bg-music.mp3');\nbg.loop = true;\nbg.volume = 0.4;\nconst sfxCatch = new Audio('media/catch.wav');\nconst sfxMiss = new Audio('media/fail.wav');\n\nbg.play().catch(() => {});\n\nwindow.addEventListener('keydown', e => keys[e.key] = true);\nwindow.addEventListener('keyup', e => keys[e.key] = false);\n\nfunction spawn() {\n  stars.push({ x: Math.random() * 460, y: -20, vy: 2 + Math.random() * 2, r: 10 });\n}\n\nfunction update() {\n  if (keys['ArrowLeft']) player.x -= 4;\n  if (keys['ArrowRight']) player.x += 4;\n  player.x = Math.max(0, Math.min(480 - player.w, player.x));\n\n  for (let i = stars.length - 1; i >= 0; i--) {\n    let s = stars[i];\n    s.y += s.vy;\n    if (s.y + s.r > 300 && s.x > player.x && s.x < player.x + player.w) {\n      score += 10;\n      try {\n        sfxCatch.currentTime = 0;\n        sfxCatch.play();\n      } catch (e) {}\n      stars.splice(i, 1);\n    } else if (s.y > 340) {\n      stars.splice(i, 1);\n      try {\n        sfxMiss.currentTime = 0;\n        sfxMiss.play();\n      } catch (e) {}\n      lives--;\n      if (lives <= 0) {\n        alert('Game Over! Score: ' + score);\n        lives = 3;\n        score = 0;\n      }\n    }\n  }\n  if (Math.random() < 0.03) spawn();\n}\n\nfunction draw() {\n  ctx.clearRect(0, 0, 480, 320);\n  ctx.fillStyle = 'white';\n  ctx.fillText('Score: ' + score, 10, 20);\n  ctx.fillText('Lives: ' + lives, 400, 20);\n  stars.forEach(s => {\n    ctx.beginPath();\n    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);\n    ctx.fillStyle = 'gold';\n    ctx.fill();\n  });\n  ctx.fillStyle = 'cyan';\n  ctx.fillRect(player.x, 300, player.w, player.h);\n}\n\nfunction loop() {\n  update();\n  draw();\n  requestAnimationFrame(loop);\n}\n\nloop();\n</script>"
+    }
+  ]
+}

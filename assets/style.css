@@ -1,0 +1,181 @@
+/* Simple, modern style with dark/light theme support */
+
+/* reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+body { font-family: Inter, system-ui, Arial; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* dark mode variables */
+body.dark {
+  --bg: #0b0f13;
+  --card: #111419;
+  --text: #e6eef6;
+  --muted: #94a3b8;
+  --accent: #4da3ff;
+  --success: #34d399;
+  --danger: #f87171;
+}
+
+/* layout */
+.topbar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 20px; background:transparent; max-width:1100px; margin: 14px auto 0;
+}
+.brand { font-weight:700; font-size:18px; }
+.actions { display:flex; gap:8px; align-items:center; }
+
+.theme-btn, .solution-btn {
+  background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:8px; cursor:pointer;
+}
+body.dark .theme-btn, body.dark .solution-btn { border-color: rgba(255,255,255,0.06); }
+
+.main { max-width:1100px; margin: 12px auto 60px; padding: 0 16px; }
+.card { background:var(--card); border-radius:12px; padding:18px; box-shadow: 0 8px 24px rgba(2,6,23,0.06); margin-bottom:18px; }
+.intro h1 { font-size:20px; margin-bottom:6px; }
+.intro p { color:var(--muted); margin-top:6px; }
+
+/* materi list */
+.materi-list details { margin-bottom:10px; }
+.materi-list summary {
+  background:var(--accent); color:#fff; padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:700;
+}
+.materi-content { background:rgba(0,0,0,0.03); padding:12px; border-radius:8px; margin-top:8px; color:var(--muted); }
+body.dark .materi-content { background: rgba(255,255,255,0.03); color:var(--muted); }
+
+/* challenge */
+.label { display:block; margin:10px 0; color:var(--muted); font-weight:600; }
+textarea { width:100%; min-height:180px; font-family: "JetBrains Mono", monospace; font-size:14px; padding:12px; border-radius:8px; border:1px solid #e6e9ef; background:transparent; color:var(--text); resize:vertical; }
+body.dark textarea { border-color: rgba(255,255,255,0.06); }
+
+.buttons { margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+.btn { padding:10px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:700; }
+.btn.run { background:#2563eb; color:#fff; }
+.btn.check { background: #10b981; color:#fff; }
+.btn.next { background: #f59e0b; color:#111; }
+.btn.reset { background: #ef4444; color:#fff; }
+
+#output { width:100%; height:300px; border:1px solid #e6e9ef; border-radius:10px; margin-top:12px; }
+body.dark #output { border-color: rgba(255,255,255,0.06); background:#0b0f13; color:var(--text); }
+
+.message { margin-top:10px; font-weight:700; min-height:24px; color:var(--muted); }
+
+.footer { text-align:center; color:var(--muted); margin-top:12px }
+
+/* solusi page */
+#solution-container pre { background: rgba(0,0,0,0.06); padding:12px; border-radius:8px; overflow-x:auto; color:var(--muted); }
+body.dark #solution-container pre { background: rgba(255,255,255,0.03); color:var(--muted); }
+
+/* responsive */
+@media (max-width:860px){
+  .main { padding: 0 12px; }
+  .topbar, .main { padding-left:12px; padding-right:12px; }
+}
+
+/* ================================
+   ✨ Area Materi — Full Polished
+================================ */
+
+/* Struktur utama materi */
+#materi-container,
+.materi,
+details {
+  line-height: 1.8;             /* Biar teks lega dan enak dibaca */
+  letter-spacing: 0.2px;
+  word-spacing: 0.4px;
+}
+
+/* Paragraf dalam materi */
+#materi-container p,
+.materi p,
+details p {
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+/* List (ul dan ol) */
+#materi-container ul,
+#materi-container ol,
+details ul,
+details ol {
+  margin-left: 28px;
+  padding-left: 18px;
+  line-height: 1.8;
+  list-style-position: outside;
+}
+
+#materi-container ul li,
+#materi-container ol li,
+details ul li,
+details ol li {
+  margin-bottom: 6px;
+}
+
+/* 🌙 Dark mode list & text color */
+body.dark #materi-container,
+body.dark .materi,
+body.dark details {
+  color: #e4e4e4;
+}
+
+/* 🌙 Dark mode list khusus */
+body.dark #materi-container ul,
+body.dark #materi-container ol,
+body.dark details ul,
+body.dark details ol {
+  color: #e4e4e4;
+}
+
+/* 🌟 Custom bullet optional */
+#materi-container ul {
+  list-style-type: "🌟 ";
+}
+
+/* 💻 Code block dalam materi */
+.materi pre,
+#materi-container pre,
+details pre {
+  background: #f6f6f6;
+  color: #222;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  line-height: 1.6;
+  font-family: "JetBrains Mono", monospace;
+}
+
+body.dark .materi pre,
+body.dark #materi-container pre,
+body.dark details pre {
+  background: #262626;
+  color: #d4d4d4;
+  border: 1px solid #333;
+}
+
+/* 🔗 Link di dalam materi */
+#materi-container a,
+.materi a,
+details a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+#materi-container a:hover,
+.materi a:hover,
+details a:hover {
+  text-decoration: underline;
+}
+
+body.dark #materi-container a,
+body.dark .materi a,
+body.dark details a {
+  color: #4da3ff;
+}
